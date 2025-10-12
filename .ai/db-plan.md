@@ -9,6 +9,9 @@
 create extension if not exists pgcrypto;   -- gen_random_uuid()
 create extension if not exists pg_trgm;    -- indeksy trigramowe do ILIKE
 
+-- Zależności supabase
+- auth.users jest zarządzane przez Supabase Auth
+
 -- Enum: źródło fiszki
 do $$ begin
   create type public.card_source as enum ('ai', 'ai_edited', 'manual');
