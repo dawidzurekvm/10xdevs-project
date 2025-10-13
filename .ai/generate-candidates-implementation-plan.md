@@ -87,7 +87,7 @@
 - Monitorować opóźnienia API (logging czasu roundtrip) w celu szybkiej diagnozy regresji.
 
 ## 8. Kroki implementacji
-1. Utwórz schemat Zod w `src/lib/validation/generateCandidates.schema.ts` oraz testy jednostkowe walidacji.
+1. Utwórz schemat Zod w `src/lib/validation/generateCandidates.schema.ts`.
 2. Dodaj serwis `src/lib/services/ai/openRouterClient.ts` (póki co mock, nie rób faktycznego fetcha z openrouter) oraz `generateCandidates.ts` (transformacja danych, walidacja wyników, generacja `generation_id`).
 3. Przygotuj helper telemetryczny `src/lib/services/analytics/logEvent.ts` (wspólny dla innych endpointów) z fallbackiem w razie braku roli serwisowej.
 4. Zaimplementuj Astro API route `src/pages/api/generate-candidates.ts`: auth guard, walidacja, wywołanie serwisu, obsługa błędów z mapowaniem statusów, logowanie.
