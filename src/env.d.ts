@@ -7,6 +7,8 @@ declare global {
   namespace App {
     interface Locals {
       supabase: SupabaseClient<Database>;
+      supabaseAdmin?: SupabaseClient<Database>;
+      logger?: Pick<Console, "error" | "warn">;
     }
   }
 }
