@@ -49,6 +49,26 @@ npm run build
 - `npm run lint` - Run ESLint
 - `npm run lint:fix` - Fix ESLint issues
 
+## API Endpoints
+
+### `POST /api/generate-candidates`
+
+- **Authentication**: Supabase session (JWT cookie or bearer token) required.
+- **Body (JSON)**:
+  - `source_text` (string, required) — trimmed length between 1,000 and 10,000 characters.
+  - `language` (string, optional) — trimmed hint up to 20 characters.
+  - `temperature` (number, optional) — range 0.0–1.0 (defaults to 0.5).
+- **Behavior**:
+  - Validates payload with Zod; rejects bodies over ~25 KB.
+  - Invokes the AI service to generate exactly 15 flashcard candidates.
+  - Returns `generation_id` plus the candidate list (`front_text`, `back_text`, `candidate_id`).
+  - Enqueues telemetry `candidate_generated` with candidate count and request metadata.
+- **Responses**:
+  - `200 OK` with `GenerateCandidatesResponseDto` payload.
+  - `400 VALIDATION_ERROR` for malformed requests.
+  - `401 AUTH_REQUIRED` if no Supabase session present.
+  - `500 AI_PROVIDER_ERROR` or `500 INTERNAL_ERROR` for downstream failures.
+
 ## Project Structure
 
 ```md
